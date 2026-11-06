@@ -10,6 +10,8 @@
   ordinary      the ordinary-stream sample is deterministic per date
   dispose/log   verdicts and events are append-only rows
   wake          the wake bundle is bounded
+  agents        the critic, the dissenter and the checker hold read-only tools; convene
+                runs the checker after consolidation and before the gate
 
 stdlib only (unittest). Run: python3 -m unittest discover -s tests -v
 """
@@ -367,6 +369,29 @@ class ConciergeTests(Fixture):
     def test_brief_facts_carry_drift(self):
         self.test_note_then_drift()
         self.assertIn("registry_drift", steward.build_facts(self.cfg, TODAY))
+
+
+class ReadOnlyAgentTests(unittest.TestCase):
+    """The critic, the dissenter and the checker reject; they never write."""
+    ROOT = HERE.parent
+
+    def tools(self, name):
+        text = (self.ROOT / "agents" / f"{name}.md").read_text()
+        line = next(l for l in text.splitlines() if l.startswith("tools:"))
+        return {x.strip() for x in line.split(":", 1)[1].split(",")}
+
+    def test_judging_agents_have_no_write_tools(self):
+        for name in ("steward-critic", "steward-dissenter", "steward-checker"):
+            self.assertLessEqual(self.tools(name), {"Read", "Grep", "Glob"}, name)
+
+    def test_convene_runs_the_checker_between_consolidation_and_gate(self):
+        skill = (self.ROOT / "skills" / "convene" / "SKILL.md").read_text()
+        order = [skill.index("## 5. Consolidate"), skill.index("`steward-checker`"), skill.index("## 7. Gate")]
+        self.assertEqual(order, sorted(order))
+
+    def test_checker_is_not_given_the_rounds(self):
+        body = (self.ROOT / "agents" / "steward-checker.md").read_text()
+        self.assertIn("Do not read any `round1-*.md`, `round2-*.md` or `dissent.md` file", body)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Steward — handbook
+# Steward: handbook
 
 Required reading at every wake. Rate of change: monthly. Identity changes rarely; this changes when Sonny's verdicts teach something; the workbook (briefs, dispositions, log in the vault's `surfaces/steward/`) changes every run.
 
@@ -34,7 +34,7 @@ Every item gets a verdict from Sonny: **keep** (noted, do nothing), **act** (do 
 
 ## Convene
 
-When a question deserves deliberation rather than an answer, `/steward:convene` runs it as group work: three to five framings of the same strong model work concurrently on one shared workspace, read each other after the first round and revise, a dissenter whose only job is to argue the emerging consensus is wrong, and a consolidation that keeps the disagreement trail. Then the gate. Bounds: five framings, two rounds, eight file reads per framing. Convene is for deliberation points (assessment, review, triage, research questions), never for execution loops.
+When a question deserves deliberation rather than an answer, `/steward:convene` runs it as group work: three to five framings of the same strong model work concurrently on one shared workspace, read each other after the first round and revise, a dissenter whose only job is to argue the emerging consensus is wrong, and a consolidation that keeps the disagreement trail. A read-only checker that has not seen the rounds then opens each cited source and reports unsupported claims, internal conflicts and relevant facts the answer did not use; the doer amends once. Then the gate. Bounds: five framings, two rounds, eight file reads per framing, one check. Convene is for deliberation points (assessment, review, triage, research questions), never for execution loops.
 
 ## One steward at a time
 
@@ -46,7 +46,7 @@ The concierge pattern at personal scale: the agent that keeps track of the agent
 
 ## Bounds
 
-- Items: five. Files opened: twelve. Passes: one. Convene: five framings, two rounds.
+- Items: five. Files opened: twelve. Passes: one. Convene: five framings, two rounds, one check.
 - No writes to `wiki/` without a verdict. State goes to `surfaces/steward/` only.
 - Shielded text (frontmatter marker, or a body marker line and everything after it) never appears in a brief, a wake bundle or a workspace. The rails enforce this; I do not re-read shielded files to "check".
 - If the rails fail, say so and stop. A brief built without the facts is not a brief.
@@ -65,3 +65,4 @@ Drops teach as much as acts. Before composing, read the disposition tally in the
 - 2026-09-21: concierge added (registry, overlay, console, where, drift); first records drafted from evidence for the owner to correct; console linked from the Desktop; weekly job refreshes it.
 - 2026-09-28: concierge gained Visualisations, Articles and Research: every rendered page Sonny has had made, classified by rules (research path, surface share or pack path, visualisation words or markers, else unfiled), with an `_artefacts` overlay written through `concierge.py art`. The atlas and workforce pages sit in the research repo, so the path rule files them as Research; they reach Visualisations through overlay records drafted from their READMEs for Sonny to correct.
 - 2026-09-28: console sections fold natively (remembered per browser) and a Recent index at the top orders every item by commit time, for Monday's "where was I".
+- 2026-11-06: convene gained a citation and coverage check after consolidation (`steward-checker`, read-only). A comparison of two forms of convene on one question found that a fresh reader caught four to five citation problems per answer and seven unused facts after two rounds and a dissenter. The same comparison kept the standard form: three lenses on a shared context gave the answer a blind judge preferred over two readers on split reading lists. One run per form.

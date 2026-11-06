@@ -11,7 +11,7 @@
   │                      ✔ convene (deliberation as group work)
   │                      ✔ concierge (registry of agents + console)
   │     rails/steward.py ✔ facts · wake · dispose · log · shield
-  │     agents           ✔ critic (read-only) · dissenter (read-only)
+  │     agents           ✔ critic · dissenter · checker (all read-only)
   │     state            → surfaces/steward/ in the vault
   └─ session memory      ◐ optional, your own, named in the config
   ──────────────────────────────────────────────
@@ -20,7 +20,7 @@
 
 ## What it is
 
-The vault is compiled knowledge with a Surface loop around it. Both the vault and the research repo decay: load-bearing pages go stale, decisions sit unanswered in handovers, connection pages get noted and never actioned. The steward makes that decay visible on a cadence and hands over the cheapest next action for each item, five items or fewer, refuted by a read-only critic before it is shown, and gated by a person. Its second verb, convene, runs a question as group work: three to five framings of the same model on a shared workspace, a dissenter the group cannot persuade, a consolidation that keeps the disagreement trail.
+The vault is compiled knowledge with a Surface loop around it. Both the vault and the research repo decay: load-bearing pages go stale, decisions sit unanswered in handovers, connection pages get noted and never actioned. The steward makes that decay visible on a cadence and hands over the cheapest next action for each item, five items or fewer, refuted by a read-only critic before it is shown, and gated by a person. Its second verb, convene, runs a question as group work: three to five framings of the same model on a shared workspace, a dissenter the group cannot persuade, a consolidation that keeps the disagreement trail, and a read-only check of its citations and coverage before the gate.
 
 Design notes live in the author's research repo (why one model, why the verifier is the scarce part, why convene and not swarm); the short form is in `steward/handbook.md`.
 
